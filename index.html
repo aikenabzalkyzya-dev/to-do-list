@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>To Do List</title>
+
+  <style>
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial;
+      background-color: aquamarine;
+      display: flex;
+      justify-content: center;
+      padding-top: 50px;
+    }
+
+    .app {
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      width: 300px;
+    }
+    .controls {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .controls input {
+      flex: 1;
+      padding: 8px;
+      font-size: 14px;
+    }
+
+    .btn {
+      padding: 8px 12px;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    .list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px;
+      border: 1px solid #ddd;
+      border-radius: 6px;
+    }
+
+    .item p {
+      margin: 0;
+      flex: 1;
+      word-break: break-word;
+    }
+
+    .item p.done {
+      text-decoration: line-through;
+      color: #777;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="app">
+    <div class="controls">
+      <input id="todoInput" type="text" placeholder="Type something...">
+      <button id="addBtn" class="btn">Add</button>
+    </div>
+
+    <div id="todoList" class="list"></div>
+  </div>
+
+  <script>
+    const input = document.getElementById("todoInput");
+    const addBtn = document.getElementById("addBtn");
+    const list = document.getElementById("todoList");
+
+    function createItem(text) {
+      const item = document.createElement("div");
+      item.className = "item";
+
+      const checkbox = document.createElement("input");
+      checkbox.type = "checkbox";
+
+      const textEl = document.createElement("p");
+      textEl.textContent = text;
+
+      checkbox.addEventListener("change", () => {
+        textEl.classList.toggle("done", checkbox.checked);
+      });
+
+      item.append(checkbox, textEl);
+      return item;
+    }
+
+    function addTodo() {
+      const text = input.value.trim();
+      if (text === "") return;
+
+      list.appendChild(createItem(text));
+      input.value = "";
+      input.focus();
+    }
+
+    addBtn.addEventListener("click", addTodo);
+
+    input.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") addTodo();
+    });
+  </script>
+</body>
+</html>
